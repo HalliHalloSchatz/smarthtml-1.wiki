@@ -79,13 +79,13 @@ Telegramm-Mailer-Skript basierend auf [Padavans Wiki-](https://translate.google.
         /opt/usr/bin/smarthtml mailtest
 
 
-Можно написать собственный скрипт для оповещений. При запуске, первым аргументом mailer-скрипту передаётся путь к файлу с сообщением (при стандартных настройках: `/opt/var/smarthtml/email`). Второй, опциональный, аргумент: `debug`, передаётся при отправке тестового сообщения (при его наличии добавляется аргумент `-v` в команду запуска msmtp или sendmail) и может применяться как ключ для вывода в консоль отладочной информации и пр.
+Sie können Ihr eigenes Benachrichtigungsskript schreiben. Beim Start ist das erste Argument für das Mailer-Skript der Pfad zu der Datei mit der Nachricht (mit Standardeinstellungen: `/opt/var/smarthtml/email`). Das zweite, optionale Argument: `debug` wird beim Senden einer Testnachricht übergeben (falls vorhanden, wird ein Argument `-v` zum msmtp- oder sendmail-Startbefehl hinzugefügt) und kann als Schlüssel zum Debuggen von Informationsausgaben an die Konsole usw. verwendet werden.
 
 
-## [Установка CGI модуля (опционально)](https://github.com/gSpotx2f/smarthtml/wiki/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-CGI-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F)
+## [Installieren des CGI-Moduls (optional)](https://github.com/HalliHalloSchatz/smarthtml-1/wiki/Installieren-des-CGI-Moduls)
 
 
-## Установка и настройка в других Linux-дистрибутивах.
+## Installation und Konfiguration in anderen Linux-Distributionen.
 
 Что касается настройки под различные версии Linux, то обычно изменений требует путь к директории с данными скрипта (`SCRIPT_DATA_DIR`), директории веб-сервера (`HTML_DIR`), расположение скрипта для email-оповещений (`MAILER_SCRIPT`), для CGI модуля (smarthtml.cgi) путь к основному скрипту smarthtml (`SMARTHTML_CMD`) и имя суперюзера (`CGI_SUDO_USER="root"`). В самом скрипте `smarthtml`, возможно, понадобится изменить путь к конфигурационному файлу (`CONFIG_FILE`). Все главные конфигурационные параметры вынесены в начало скрипта (секция "Platform-specific settings"). Также, можно задать мониторинг нескольких дисковых устройств (через пробел) в переменной `DEVICES="/dev/sda /dev/sdb /dev/sdc"` и т.п. Некоторые дистрибутивы (например Ubuntu) изначально содержат урезанную версию awk (`mawk`), поэтому для работы скрипта нужно доустановить полноценный awk (`gawk`), который можно найти в репозитории любого дистрибутива.
 
