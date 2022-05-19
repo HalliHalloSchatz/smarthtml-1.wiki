@@ -16,22 +16,22 @@ Für lighttpd müssen Sie das Modul installieren `mod_cgi`:
 
     opkg install lighttpd-mod-cgi
 
-Далее, в конфиге модуля `/opt/etc/lighttpd/conf.d/30-cgi.conf` изменить строку:
+Als nächstes ändern Sie in der Modulkonfiguration`/opt/etc/lighttpd/conf.d/30-cgi.conf` die Zeile:
 
     ".cgi" => "/opt/bin/perl",
 
-на
+auf der
 
     ".cgi" => "/bin/sh",
 
-Это заставит сервер выполнять `.cgi` файлы программой `/bin/sh`...
+Dadurch wird der Server `.cgi` die Dateien mit dem Programm ausführen `/bin/sh`...
 
-В конфигурационном файле `/opt/etc/smarthtml.conf` нужно установить переменные:
+In der Konfigurationsdatei `/opt/etc/smarthtml.conf` müssen Sie die Variablen festlegen:
 
     HTML_DIR="/opt/share/www"
     USE_CGI_MODULE=1
 
-Есть один нюанс с правами доступа... Доступ к дисковым устройствам (/dev/sda и пр.) имеет лишь пользователь root (admin), в случае если ваш веб-сервер запускается с правами суперюзера (что в принципе нехорошо, но для embedded систем является обычным делом), то нет никаких проблем. Если же сервер, скажем, публичный и запускается с правами специально созданного непривелегированного юзера, то можно использовать утилиту sudo из Entware для работы CGI сценария. В конфиге `/opt/etc/smarthtml.conf` нужно выставить `CGI_USE_SUDO=1`. Затем установить и настроить sudo:
+Es gibt eine Nuance bei den Zugriffsrechten ... Nur der Root-Benutzer (admin) hat Zugriff auf Festplattengeräte (/dev/sda usw.), wenn Ihr Webserver mit Superuser-Rechten gestartet wird (was im Prinzip nicht gut ist, aber für eingebettete Systeme üblich ist), dann gibt es kein Problem. Wenn der Server beispielsweise öffentlich ist und mit den Rechten eines speziell erstellten nicht privilegierten Benutzers ausgeführt wird, können Sie das Dienstprogramm sudo von Entware verwenden, um das CGI-Skript auszuführen. In der Konfig `/opt/etc/smarthtml.conf` musst du einstellen `CGI_USE_SUDO=1`. Installieren und konfigurieren Sie dann sudo:
 
     opkg install sudo
 
