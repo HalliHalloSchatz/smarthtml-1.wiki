@@ -1,20 +1,17 @@
-## Описание
+## Beschreibung
 
-S.M.A.R.T.HTML - скрипт, предназначенный для мониторинга SMART параметров жёстких дисков в ОС Linux. Скрипт создает HTML страницу со списком SMART атрибутов и отображает их изменения. Умеет рисовать графики с помощью RRDtool и отправлять email-оповещения. Решение изначально создавалось для мониторинга USB-диска на маршрутизаторах с прошивками от "энтузиастов" ([http://wl500g.info](http://wl500g.info)) и Padavan'а ([https://bitbucket.org/padavan/](https://bitbucket.org/padavan/)), а поэтому полностью совместимо с ash и awk из busybox...
+SMARTHTML ist ein Skript zur Überwachung von SMART-Festplattenparametern im Linux-Betriebssystem. Das Skript erstellt eine HTML-Seite mit einer Liste von SMART-Attributen und zeigt deren Änderungen an. Kann Diagramme mit RRDtool zeichnen und E-Mail-Benachrichtigungen senden. Die Lösung wurde ursprünglich entwickelt, um eine USB-Festplatte auf Routern mit Firmware von „Enthusiasten“ ( [http://wl500g.info](http://wl500g.info) ) und Padavan'a ( [https://bitbucket.org/padavan/](https://bitbucket.org/padavan/) ) zu überwachen, und ist daher vollständig kompatibel mit ash und awk von busybox...
+
+## Arbeitsprinzip
+
+Das Skript nimmt die Daten aus der Ausgabe von smartctl, vergleicht sie mit den gespeicherten Werten der vorherigen Prüfung und erstellt eine HTML-Seite mit einer Attributtabelle, in der die letzten Wertänderungen angezeigt werden. Es schreibt auch in das Protokoll, wenn kritische Attribute geändert werden, und kann Nachrichten per E-Mail senden. Verwendet optional RRDtool, um die Temperatur darzustellen (im Allgemeinen ermöglicht Ihnen das Skript, RRD-Diagramme für alle SMART-Attribute zu erstellen). Für RRD gibt es je nach Datenaktualisierungsintervall mehrere Optionen für Datenbankerstellungsvoreinstellungen.
 
 
-## Принцип работы
+## Abhängigkeiten
 
-Скрипт получает данные из вывода smartctl, сравнивает их с сохранёнными значениями предыдущей проверки и создаёт HTML страницу с таблицей атрибутов, отображая в ней последние изменения значений. Также пишет в лог при изменении критически важных атрибутов и может отсылать сообщения по email. Опционально использует RRDtool для построения графика температуры (вообще, скрипт позволяет создавать RRD графики для любых SMART атрибутов). Для RRD присутствуют несколько вариантов пресетов создания баз, в зависимости от интервала обновления данных.
-
-
-## Зависимости
-
-+ Для работы необходимы: smartmontools (версии >= 7.0), fdisk.
-
-+ Для отрисовки графиков нужно установить RRDtool (версии >= 1.2).
-
-+ Для использования email-оповещений требуется наличие SMTP-клиента.
++ Zum Arbeiten erforderlich: smartmontools (Versionen >= 7.0), fdisk.
++ Um Diagramme zu zeichnen, müssen Sie RRDtool (Versionen >= 1.2) installieren.
++ Zur Verwendung von E-Mail-Benachrichtigungen ist ein SMTP-Client erforderlich.
 
 
 ## Установка
@@ -109,6 +106,6 @@ Mailer-скрипт для телеграм на основе скрипта и�
 Базы SMART атрибутов и RRD совместимы с предыдущими версиями, конфигурационные файлы (`/opt/etc/smarthtml.conf`) **не** совместимы. В v2.0 код обработки SMART данных полностью переписан под smartctl >= 7.0, более старые версии smartctl не поддерживаются. Также, изменилось имя файла скрипта: `smarthtml` вместо `smarthtml.sh`.
 
 
-## Скриншоты
+## Screenshots
 
-![](https://raw.githubusercontent.com/gSpotx2f/smarthtml/master/screenshots/01.jpg)
+![](https://raw.githubusercontent.com/HalliHalloSchatz/smarthtml-1/master/screenshots/01.jpg)
