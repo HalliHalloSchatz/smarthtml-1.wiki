@@ -56,6 +56,8 @@ Die Installation des Skripts für sendmail ist im Grunde dasselbe (+ benötigt o
 
 **Installation und Konfiguration des Skripts für den Telegram-Bot:**
 
+https://www.giga.de/apps/telegram/tipps/telegram-bot-erstellen-loeschen-andere-befehle-so-geht-s/
+
 Telegramm-Mailer-Skript basierend auf [Padavans Wiki-](https://translate.google.com/website?sl=auto&tl=de&hl=de&client=webapp&u=https://bitbucket.org/padavan/rt-n56u/wiki/RU/%25D0%259E%25D1%2582%25D0%25BF%25D1%2580%25D0%25B0%25D0%25B2%25D0%25BA%25D0%25B0%2520%25D1%2581%25D0%25BE%25D0%25BE%25D0%25B1%25D1%2589%25D0%25B5%25D0%25BD%25D0%25B8%25D0%25B9%2520%25D0%25B2%2520Telegram) Skript .
 
 1. Curl installieren:
