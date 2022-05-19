@@ -52,29 +52,29 @@ E-Mail-Benachrichtigungen werden durch eine Option `USE_MAIL=1` in der Konfigura
 
         /opt/usr/bin/smarthtml mailtest
 
-Установка скрипта для sendmail, в целом, аналогична (+ необходим openssl). Включение в конфиге: `MAILER_SCRIPT="/opt/usr/bin/smarthtml_mailer_sendmail"`.
+Die Installation des Skripts für sendmail ist im Grunde dasselbe (+ benötigt openssl). Aktiviert in der Konfiguration:  `MAILER_SCRIPT="/opt/usr/bin/smarthtml_mailer_sendmail"`.
 
-**Установка и настройка скрипта для телеграм-бота:**
+**Installation und Konfiguration des Skripts für den Telegram-Bot:**
 
-Mailer-скрипт для телеграм на основе скрипта из [Padavan's wiki](https://bitbucket.org/padavan/rt-n56u/wiki/RU/%D0%9E%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%B2%20Telegram).
+Telegramm-Mailer-Skript basierend auf [Padavans Wiki-](https://translate.google.com/website?sl=auto&tl=de&hl=de&client=webapp&u=https://bitbucket.org/padavan/rt-n56u/wiki/RU/%25D0%259E%25D1%2582%25D0%25BF%25D1%2580%25D0%25B0%25D0%25B2%25D0%25BA%25D0%25B0%2520%25D1%2581%25D0%25BE%25D0%25BE%25D0%25B1%25D1%2589%25D0%25B5%25D0%25BD%25D0%25B8%25D0%25B9%2520%25D0%25B2%2520Telegram) Skript .
 
-1. Установить curl:
+1. Curl installieren:
 
         opkg install curl
 
-2. Скачать скрипт в `/opt/usr/bin`:
+2. Skript herunterladen unter `/opt/usr/bin`:
 
         wget --no-check-certificate -O /opt/usr/bin/smarthtml_mailer_tg https://raw.githubusercontent.com/gSpotx2f/smarthtml/master/usr/bin/smarthtml_mailer_tg
         chmod +x /opt/usr/bin/smarthtml_mailer_tg
 
-3. В конфигурационном файле `/opt/etc/smarthtml.conf` задать путь к mailer-скрипту и включить оповещения:
+3. Legen Sie in der Konfigurationsdatei `/opt/etc/smarthtml.conf` den Pfad zum Mailer-Skript fest und aktivieren Sie Benachrichtigungen:
 
         MAILER_SCRIPT="/opt/usr/bin/smarthtml_mailer_tg"
         USE_MAIL=1
 
-4. Выполнить шаги из [инструкции](https://bitbucket.org/padavan/rt-n56u/wiki/RU/%D0%9E%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%B2%20Telegram) для создания бота и заполнения переменных `API_TOKEN` и `CHAT_ID` в скрипте `/opt/usr/bin/smarthtml_mailer_tg`.
+4. Befolgen Sie die Schritte aus [den Anweisungen](https://translate.google.com/website?sl=auto&tl=de&hl=de&client=webapp&u=https://bitbucket.org/padavan/rt-n56u/wiki/RU/%25D0%259E%25D1%2582%25D0%25BF%25D1%2580%25D0%25B0%25D0%25B2%25D0%25BA%25D0%25B0%2520%25D1%2581%25D0%25BE%25D0%25BE%25D0%25B1%25D1%2589%25D0%25B5%25D0%25BD%25D0%25B8%25D0%25B9%2520%25D0%25B2%2520Telegram) zum Erstellen eines Bots und zum Ausfüllen von Variablen `API_TOKEN` und `CHAT_ID` im Skript `/opt/usr/bin/smarthtml_mailer_tg`.
 
-5. Проверить корректность работы оповещений можно отправив тестовое сообщение:
+5. Sie können die korrekte Funktion der Benachrichtigungen überprüfen, indem Sie eine Testnachricht senden:
 
         /opt/usr/bin/smarthtml mailtest
 
