@@ -14,32 +14,32 @@ Das Skript nimmt die Daten aus der Ausgabe von smartctl, vergleicht sie mit den 
 + Zur Verwendung von E-Mail-Benachrichtigungen ist ein SMTP-Client erforderlich.
 
 
-## Установка
+## Installation
 
-**[Установка и настройка для прошивки от Padavan'а](https://github.com/gSpotx2f/smarthtml/wiki/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B8-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%B4%D0%BB%D1%8F-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B8-%D0%BE%D1%82-Padavan'%D0%B0)**
+**[Installation und Konfiguration für Firmware von Padavan](https://github.com/HalliHalloSchatz/smarthtml-1/wiki/Installation-und-Konfiguration-f%C3%BCr-Firmware-von-Padavan)**
 
 
-## Настройка email-оповещений (опционально).
+## E-Mail-Benachrichtigungen einrichten (optional).
 
-Email-оповещения включаются опцией `USE_MAIL=1` в конфигурационном файле. Весь код работы оповещений находится в отдельном скрипте, поэтому возможно применять любые доступные утилиты. Для sendmail и msmtp есть готовые скрипты.
+E-Mail-Benachrichtigungen werden durch eine Option `USE_MAIL=1` in der Konfigurationsdatei aktiviert. Der gesamte Code für den Betrieb von Warnungen befindet sich in einem separaten Skript, sodass alle verfügbaren Dienstprogramme verwendet werden können. Es gibt fertige Skripte für sendmail und msmtp.
 
-**Установка и настройка на примере скрипта для msmtp:**
+**Installation und Konfiguration mit dem Beispielskript für msmtp:**
 
-1. Установить msmtp:
+1. msmtp installieren:
 
         opkg install msmtp
 
-2. Скачать скрипт в `/opt/usr/bin`:
+2. Skript herunterladen unter `/opt/usr/bin`:
 
         wget --no-check-certificate -O /opt/usr/bin/smarthtml_mailer_msmtp https://raw.githubusercontent.com/gSpotx2f/smarthtml/master/usr/bin/smarthtml_mailer_msmtp
         chmod +x /opt/usr/bin/smarthtml_mailer_msmtp
 
-3. В конфигурационном файле `/opt/etc/smarthtml.conf` задать путь к mailer-скрипту и включить оповещения:
+3. Legen Sie in der Konfigurationsdatei `/opt/etc/smarthtml.conf` den Pfad zum Mailer-Skript fest und aktivieren Sie Benachrichtigungen::
 
         MAILER_SCRIPT="/opt/usr/bin/smarthtml_mailer_msmtp"
         USE_MAIL=1
 
-4. Для правильной работы должны быть заданы следующие переменные в mailer-скрипте (`/opt/usr/bin/smarthtml_mailer_msmtp`):
+4. Um korrekt zu funktionieren, müssen die folgenden Variablen im Mailer-Skript gesetzt werden (`/opt/usr/bin/smarthtml_mailer_msmtp`):
 
         MAIL_RECIPIENT="email@gmail.com"    # email на который будут приходить оповещения
         MAIL_SENDER="email@gmail.com"       # email для отправки оповещений (можно использовать предыдущий из MAIL_RECIPIENT)
@@ -48,7 +48,7 @@ Email-оповещения включаются опцией `USE_MAIL=1` в к�
         MAIL_SMTP="smtp.gmail.com"          # адрес SMTP сервера для отправки сообщения
         MAIL_SMTP_PORT=587                  # порт SMTP сервера
 
-5. Проверить корректность настроек можно отправив тестовое сообщение:
+5. Sie können die Korrektheit der Einstellungen überprüfen, indem Sie eine Testnachricht senden:
 
         /opt/usr/bin/smarthtml mailtest
 
