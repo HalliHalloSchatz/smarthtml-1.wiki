@@ -87,10 +87,10 @@ Sie können Ihr eigenes Benachrichtigungsskript schreiben. Beim Start ist das er
 
 ## Installation und Konfiguration in anderen Linux-Distributionen.
 
-Что касается настройки под различные версии Linux, то обычно изменений требует путь к директории с данными скрипта (`SCRIPT_DATA_DIR`), директории веб-сервера (`HTML_DIR`), расположение скрипта для email-оповещений (`MAILER_SCRIPT`), для CGI модуля (smarthtml.cgi) путь к основному скрипту smarthtml (`SMARTHTML_CMD`) и имя суперюзера (`CGI_SUDO_USER="root"`). В самом скрипте `smarthtml`, возможно, понадобится изменить путь к конфигурационному файлу (`CONFIG_FILE`). Все главные конфигурационные параметры вынесены в начало скрипта (секция "Platform-specific settings"). Также, можно задать мониторинг нескольких дисковых устройств (через пробел) в переменной `DEVICES="/dev/sda /dev/sdb /dev/sdc"` и т.п. Некоторые дистрибутивы (например Ubuntu) изначально содержат урезанную версию awk (`mawk`), поэтому для работы скрипта нужно доустановить полноценный awk (`gawk`), который можно найти в репозитории любого дистрибутива.
+Was die Einrichtung für verschiedene Linux-Versionen betrifft, normalerweise der Pfad zum Skriptdatenverzeichnis (`SCRIPT_DATA_DIR`), das Webserververzeichnis (`HTML_DIR`), der Speicherort des Skripts für E-Mail-Benachrichtigungen (`MAILER_SCRIPT`), für das CGI-Modul (smarthtml.cgi) der Pfad zum Haupt-SmartHTML-Skript (`SMARTHTML_CMD`) und den Namen des Superusers (`CGI_SUDO_USER="root"`). Im Skript selbst `smarthtml` müssen Sie ggf. den Pfad zur Konfigurationsdatei ändern (`CONFIG_FILE`). Alle wesentlichen Konfigurationsparameter werden an den Anfang des Skripts verschoben (Abschnitt „Plattformspezifische Einstellungen“). Außerdem können Sie die Überwachung mehrerer Plattengeräte (getrennt durch ein Leerzeichen) in einer Variablen `DEVICES="/dev/sda /dev/sdb /dev/sdc"` usw. festlegen. Einige Distributionen (z. B. Ubuntu) enthalten anfänglich eine abgespeckte Version von awk (`mawk`), damit das Skript also funktioniert, müssen Sie das vollwertige awk (`gawk`), die im Repository jeder Distribution zu finden sind.
 
 
-## Параметры вызова.
+## Anrufoptionen
 
     smarthtml               # запуск основной процедуры выполнения (запускается cron'ом по расписанию)
     smarthtml norrd         # запуск без обновления базы RRD (используется CGI модулем)
@@ -101,9 +101,9 @@ Sie können Ihr eigenes Benachrichtigungsskript schreiben. Beim Start ist das er
     smarthtml -h|--help     # инфо о параметрах вызова
 
 
-## Обновление до версии 2.0.
+## Aktualisieren Sie auf Version 2.0
 
-Базы SMART атрибутов и RRD совместимы с предыдущими версиями, конфигурационные файлы (`/opt/etc/smarthtml.conf`) **не** совместимы. В v2.0 код обработки SMART данных полностью переписан под smartctl >= 7.0, более старые версии smartctl не поддерживаются. Также, изменилось имя файла скрипта: `smarthtml` вместо `smarthtml.sh`.
+SMART-Attributbasen und RRDs sind mit früheren Versionen kompatibel, Konfigurationsdateien (`/opt/etc/smarthtml.conf`) sind nicht. In v2.0 wurde der SMART-Datenverarbeitungscode unter smartctl >= 7.0 komplett neu geschrieben, ältere Versionen von smartctl werden nicht unterstützt. Außerdem hat sich der Name der Skriptdatei geändert: `smarthtml` statt `smarthtml.sh`.
 
 
 ## Screenshots
