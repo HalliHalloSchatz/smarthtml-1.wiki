@@ -1,19 +1,18 @@
-Опциональный CGI модуль (smarthtml.cgi) позволяет обновлять данные SMART с веб-страницы в любой момент, что может быть удобно для мониторинга в реальном времени. Эта процедура не затрагивает RRD (RRD обновляется cron'ом по расписанию), а поэтому может производиться в любое время когда требуется получить текущие данные.
+Ein optionales CGI-Modul (smarthtml.cgi) ermöglicht es Ihnen, SMART-Daten jederzeit von einer Webseite aus zu aktualisieren, was für die Echtzeitüberwachung nützlich sein kann. Dieses Verfahren wirkt sich nicht auf die RRD aus (RRD wird von cron nach einem Zeitplan aktualisiert) und kann daher jederzeit durchgeführt werden, wenn Sie die aktuellen Daten benötigen.
 
-Далее предполагается, что директория веб-сервера находится в `/opt/share/www`, а диретория CGI скриптов в `/opt/share/www/cgi-bin`.
+Im Folgenden wird davon ausgegangen, dass sich das Webserververzeichnis in `/opt/share/www` und das CGI-Skriptverzeichnis in befindet `/opt/share/www/cgi-bin`.
 
-CGI скрипт необходимо скачать в `/opt/share/www/cgi-bin/` и разрешить выполнение:
+Das CGI-Skript muss heruntergeladen `/opt/share/www/cgi-bin/` und ausgeführt werden:
 
     mkdir -p /opt/share/www/cgi-bin
     wget --no-check-certificate -O /opt/share/www/cgi-bin/smarthtml.cgi https://raw.githubusercontent.com/gSpotx2f/smarthtml/master/www/cgi-bin/smarthtml.cgi
     chmod +x /opt/share/www/cgi-bin/smarthtml.cgi
 
-Для работы модуля необходимо в настройках веб-сервера указать выполнение `.cgi` файлов с помощью `/bin/sh`.
-Например, для busybox_httpd нужно добавить следующую строку в конфиг:
+Damit das Modul funktioniert, ist es notwendig, in den Webserver-Einstellungen die Ausführung `.cgi` von Dateien mit `/bin/sh`. Für busybox_httpd müssen Sie beispielsweise die folgende Zeile zur Konfiguration hinzufügen:
 
     *.cgi:/bin/sh
 
-Для lighttpd нужно установить модуль `mod_cgi`:
+Für lighttpd müssen Sie das Modul installieren `mod_cgi`:
 
     opkg install lighttpd-mod-cgi
 
