@@ -35,16 +35,17 @@ Es gibt eine Nuance bei den Zugriffsrechten ... Nur der Root-Benutzer (admin) ha
 
     opkg install sudo
 
-Далее настраиваем через visudo:
+Als nächstes konfigurieren Sie über visudo:
 
     /opt/sbin/visudo
 
-Откроется `/opt/etc/sudoers`, там необходимо добавить следующие строки (предположим, что веб-сервер запускается под юзером www):
+Es wird geöffnet `/opt/etc/sudoers`, Sie müssen dort die folgenden Zeilen hinzufügen (vorausgesetzt, der Webserver wird unter dem Benutzer www gestartet):
 
     admin ALL=(ALL) ALL
     www ALL=(admin) NOPASSWD:/opt/bin/smartctl, /opt/usr/bin/smarthtml
 
-Вторая строка разрешит пользователю `www` запускать `/opt/bin/smartctl` и `/opt/usr/bin/smarthtml` с правами `admin` без ввода пароля (это важно!), что необходимо для выполнения CGI сценария...
 
-В случае успешной настройки при "клике" по кнопке "Check now", в верхней части страницы, таблица SMART должна обновиться вместе с датой последней проверки.
+Die zweite Zeile ermöglicht es dem Benutzer `www`, ohne Eingabe eines Passworts (dies ist wichtig!) mit Rechten auszuführen `/opt/bin/smartctl`, was zum Ausführen des CGI-Skripts erforderlich ist ...`/opt/usr/bin/smarthtml` `admin`
+
+Bei erfolgreicher Einrichtung sollte beim "Klicken" auf die Schaltfläche "Jetzt prüfen" oben auf der Seite die SMART-Tabelle zusammen mit dem Datum der letzten Prüfung aktualisiert werden.
 
